@@ -370,7 +370,7 @@ const typeTabs = computed(() =>
       }))
     : types.value
         .map((t) => ({ ...t, count: matches.value.filter((i) => i.type_id === t.id).length }))
-        .filter((t) => t.count || filter.value === t.id),
+        .filter((t) => t.enabled || t.count || filter.value === t.id),
 )
 const expandedActions = ref('')
 // Alternate artwork within a category without changing the order of the catalogue.

@@ -130,7 +130,7 @@ const columns = computed(() => {
   )
   const order = (name: string) => (core.includes(name) ? core.indexOf(name) : core.length)
   return props.types
-    .filter((t) => used.has(t.id) || (t.enabled && core.includes(t.name)))
+    .filter((t) => used.has(t.id) || t.enabled)
     .sort((a, b) => order(a.name) - order(b.name))
 })
 function cell(id: string, type = '') {
