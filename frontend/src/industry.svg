@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 150"><defs><linearGradient id="glass" x2="1" y2="1"><stop stop-color="#b0deff"/><stop offset="1" stop-color="#4086ef"/></linearGradient><pattern id="windows" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#68a1f2" opacity=".55"/></pattern></defs>
+<path d="M0 128Q190 3 440 56M122 146Q293 21 457 43" fill="none" stroke="#fff" stroke-width="2"/>
+<path fill="#bed9ff" d="M45 145V104h30V87h18v21h20V68h25v28h17V51h26v48h33V69h20v48h73V65h40V34h20v63h19V78h33v68"/>
+<path fill="url(#windows)" d="M90 140V98h40V71h38v70M301 140V53h39v60h27V77h44v63"/>
+<path fill="#8bbaf9" d="M35 135L190 95 330 115 440 89V150H0"/>
+<g transform="translate(207 13) rotate(9 50 50)"><path d="M50 0Q69 12 99 14V54Q98 88 50 109Q2 88 1 54V14Q31 12 50 0" fill="url(#glass)" stroke="#eff9ff" stroke-width="4"/><path d="M50 12Q69 22 89 23V54Q88 80 50 97Q12 80 11 54V23Q31 22 50 12" fill="#3981e6" fill-opacity=".4" stroke="#fff9"/><path d="M30 51l14 14 26-31" fill="none" stroke="white" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>
+<path d="M21 150Q208 80 311 111T460 88V151" fill="#cfe4ff" opacity=".8"/></svg>

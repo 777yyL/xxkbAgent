@@ -1,0 +1,53 @@
+.taxPanel{padding:0 24px 20px}
+.taxTabs,.taxTools,.taxName,.taxIcon,.taxCount,.taxTeam,.taxHint,.taxButtons,.taxChips,.taxChoices,.taxSummary{display:flex;align-items:center}
+.taxTabs{gap:30px;border-bottom:1px solid #e8edf5}
+.taxTabs button{position:relative;height:61px;font-weight:500;font-size:16px;gap:9px;color:#586b85}
+.taxTabs .selected{color:#2168ec;font-weight:600}
+.taxTabs .selected:after{content:'';position:absolute;bottom:-1px;height:3px;background:#2168ec;border-radius:4px;width:100%}
+.taxTabs b,.taxTeam b{font-size:12px;padding:2px 7px;background:#f0f3f8;border-radius:6px;color:#788ba3;font-weight:500}
+.taxTabs .selected b,.taxTeam.selected b{background:#e5efff;color:#2168ed}
+.taxTabs small{margin-left:auto}
+.taxTools{padding:20px 0;gap:12px}
+.taxTools select{min-width:120px;font-size:13px}
+.taxTools .search{max-width:320px}
+.taxTools .muted{margin-left:auto}
+.taxGrid{display:grid;grid-template-columns:22% 25% 15% 13% 12% 13%;min-height:77px;align-items:center;border-bottom:1px solid #eef2f8;font-size:13px;color:#516584}
+.taxGrid.head{min-height:43px;background:#f4f7fc;border:0;border-radius:7px;color:#697c97}
+.taxGrid>*{min-width:0;overflow-wrap:anywhere;padding-right:10px}
+.taxGrid>*:first-child{padding-left:14px}
+.taxGrid .pill{justify-self:start}
+.taxGrid .actions{gap:16px}.taxGrid .edit{margin:0}
+.taxName{gap:12px;color:#223a5a;font-size:14px;font-weight:500}
+.taxIcon{height:36px;width:36px;flex-shrink:0;justify-content:center;border-radius:10px;color:var(--tone);background:var(--soft)}
+.taxIcon svg.i{width:19px;height:19px}
+.taxCount{gap:9px;font-weight:500;color:#294569}
+.taxCount i{width:49%;height:6px;background:#edf2fa;border-radius:4px}
+.taxCount b{display:block;height:100%;border-radius:4px;background:var(--tone);opacity:.8}
+.taxGrid .desc{font-size:13px;color:#708198;line-height:1.55}
+.taxHint{font-size:13px;color:#607895;gap:9px;margin-top:18px;background:#f4f8ff;padding:13px 15px;border-radius:8px;line-height:1.6}
+.taxHint svg{color:#357bea}
+.taxSplit{display:grid;grid-template-columns:19% minmax(0,1fr)}
+.taxGroups{border-right:1px solid #edf1f7;padding:23px 17px 0 0}
+.taxGroups h3{margin:0 8px 16px}
+.taxTeam{width:100%;justify-content:start;padding:0 10px;height:43px;border-radius:7px;margin:4px 0;font-size:14px;color:#526682}
+.taxTeam.selected{color:#2168ec;background:#ecf4ff;font-weight:600}
+.taxTeam b{margin-left:auto}
+.taxTeam i{width:9px;height:9px;border-radius:3px;background:var(--tone)}
+.taxMain{padding-left:20px;min-width:0}
+.taxMain .taxGrid{grid-template-columns:5% 21% 16% 17% 13% 13% 15%;min-height:62px}
+.taxMain .taxGrid.head{min-height:43px}
+.taxMain .taxGrid input{justify-self:center}
+.taxMain .taxTools .search{max-width:265px}
+.taxMain .taxTools .btn{margin-left:auto;font-size:13px}
+.taxLabel{display:inline-flex;align-items:center;gap:5px;color:var(--tone);background:var(--soft);border-radius:6px;padding:5px 9px;font-size:13px;overflow-wrap:anywhere}
+.taxLabel .i{width:14px;height:14px}
+.taxButtons{justify-content:flex-end;gap:12px;margin-top:20px}
+.taxEmpty{text-align:center;padding:80px 0;color:#8495ad}
+.taxChoices{gap:10px;margin:12px 0 22px}
+.taxChoices button{border:2px solid transparent}
+.taxChoices .selected{border-color:var(--tone)}
+.taxSummary{background:#f6f9fd;padding:15px;justify-content:space-between;border-radius:9px;font-size:13px;margin:12px 0}
+.taxChips{gap:8px;flex-wrap:wrap;margin:15px 0 24px}
+#taxError{color:#cd483c;font-size:13px}
+.taxPages{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+@media(max-width:1250px){.taxPanel{padding:0 14px 14px}.taxGrid .actions,.taxName{gap:7px}.taxGrid .desc,.taxGrid{font-size:12px}.taxIcon{width:28px;height:30px}.taxMain{padding-left:10px}.taxTools{gap:7px}.taxTools select{min-width:94px;padding:0 6px}.taxGroups{padding-right:7px}.taxTeam{font-size:12px}.taxLabel{padding:5px;font-size:12px}.taxMain .taxTools .btn{padding:0 8px}}

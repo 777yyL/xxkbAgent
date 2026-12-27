@@ -1,0 +1,88 @@
+name: henan-knowledge
+x-model: &model
+  MODEL_BASE_URL: ${MODEL_BASE_URL:-}
+  EMBED_MODEL: ${EMBED_MODEL:-}
+services:
+  db:
+    image: pgvector/pgvector:0.8.1-pg17
+    environment:
+      POSTGRES_DB: knowledge
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets: [db_password]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "knowledge"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  migrate:
+    image: henan-api:p6
+    pull_policy: never
+    command: alembic upgrade head
+    secrets: [db_password, app_password]
+    depends_on:
+      db: {condition: service_healthy}
+  api:
+    environment:
+      <<: *model
+      CHAT_MODEL: ${CHAT_MODEL:-}
+      RERANK_MODEL: ${RERANK_MODEL:-}
+      RERANK_URL: ${RERANK_URL:-}
+      MAAS_WEB_URL: ${MAAS_WEB_URL:-}
+      REPOSITORY_URL: ${REPOSITORY_URL:-}
+      MCP_TEST_URL: ${MCP_TEST_URL:-}
+      PORTAL_URL: ${PORTAL_URL:-}
+      LOCAL_IDENTITIES: ${LOCAL_IDENTITIES:-0}
+    image: henan-api:p6
+    build: ./backend
+    secrets: [app_password]
+    volumes:
+      - files:/data
+      - ./.secrets/enterprise:/run/enterprise:ro
+    restart: unless-stopped
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/api/ready')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  worker:
+    environment: *model
+    mem_limit: 2g
+    pids_limit: 160
+    image: henan-api:p6
+    pull_policy: never
+    command: python -m app.worker
+    volumes:
+      - files:/data
+      - ./.secrets/enterprise:/run/enterprise:ro
+    secrets: [app_password]
+    restart: unless-stopped
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "python", "-m", "app.worker", "--check"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  web:
+    image: henan-web:p6
+    build: ./frontend
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/api/ready"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    ports: ["127.0.0.1:${WEB_PORT:-18080}:80"]
+    depends_on:
+      api: {condition: service_healthy}
+    restart: unless-stopped
+volumes:
+  pgdata:
+  files:
+secrets:
+  db_password: {file: ./.secrets/db_password}
+  app_password: {file: ./.secrets/app_password}

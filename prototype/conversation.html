@@ -1,0 +1,40 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>行销助手演示</title>
+<link rel="stylesheet" href="browse.css"><link rel="stylesheet" href="portal.css">
+<style>
+body{display:grid;grid-template-columns:252px 1fr;height:100vh;overflow:hidden}
+aside{padding:24px 18px;background:#f5f8fc;border-right:1px solid #e6ecf4}
+aside h3{margin:27px 12px 12px;font-size:13px;font-weight:400;color:#8291a7}
+aside button{justify-content:start;text-align:left;overflow:hidden;white-space:nowrap;display:block;width:100%;height:44px;text-overflow:ellipsis;padding:0 12px;font-size:13px;color:#516581;border-radius:8px}
+aside .current{color:#2168ec;background:#e6efff}
+section{min-width:0;display:flex;flex-direction:column;background:#fff;height:100vh}
+.askTop{border-bottom:1px solid #edf1f7;padding:15px 28px}
+.askTop a{margin-left:auto;color:#2168ec}
+.bot{display:grid;place-items:center;flex:none;width:38px;height:38px;background:linear-gradient(135deg,#588ff9,#385ce6);border-radius:13px;color:white}
+#chat{overflow:auto;flex:1}
+.stream,.bottom{width:85%;max-width:895px;margin:auto}
+.stream{padding:28px 0}
+.qTools{justify-content:end;margin:0 0 25px}
+.qTools span{padding:14px 20px;background:#eaf2ff;border-radius:15px 4px 15px 15px;max-width:80%;overflow-wrap:anywhere;line-height:1.75}
+.answer{display:flex;align-items:flex-start;gap:14px;margin-bottom:32px}
+.answer p{line-height:1.85;font-size:15px;margin:6px 0 15px}
+.resource{padding:15px 17px;border-radius:11px;border:1px solid #e1e9f4;margin:11px 0;background:#fbfcff}
+.resource .entryTitle{font-size:14px;margin-bottom:7px}
+.resource small{display:block;font-size:12px}
+.suggest{margin-top:16px;flex-wrap:wrap}
+.suggest button{background:#f1f6ff;color:#3266bc;padding:9px 13px;border-radius:16px;font-size:13px}
+.compose{border-radius:15px;border:1px solid #afcafa;box-shadow:0 4px 24px #3a6dd913;padding:13px 15px}
+.compose textarea{border:0;outline:0;resize:none;font:inherit;line-height:1.6;flex:1}
+.compose button{padding:0 12px}
+.bottom{padding-top:12px}
+.bottom small{text-align:center;display:block;margin:12px 0 18px;font-size:12px}
+.welcome{text-align:center;padding:7vh 0 0}
+.welcome h1{font-size:27px}
+.welcome .bot{margin:0 auto 20px;width:62px;height:62px;border-radius:19px}
+.welcome .bot svg.i{width:34px;height:34px}
+.prompt{display:grid;grid-template-columns:1fr 1fr;margin-top:30px}
+.prompt button{text-align:left;padding:20px;border:1px solid #e5ebf5;background:#f9fbff;border-radius:12px;line-height:1.65}
+</style>
+<aside><button class="blue" onclick="start()"><svg   class="i"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round" >   <path d="M5 12h14" />   <path d="M12 5v14" /> </svg> 新建对话</button><h3>本次会话</h3><div id="historyList"></div><h3>试试这些问题</h3><div id="examples"></div></aside>
+<section><div class="askTop"><span class="bot"><svg   class="i"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round" >   <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />   <path d="M20 2v4" />   <path d="M22 4h-4" />   <circle cx="4" cy="20" r="2" /> </svg></span><b>河南行销助手</b><small>知识库问答 · 示例</small><a target="_top" href="search.html">搜索资料 ↗</a></div>
+<div id="chat"><div class="stream" id="stream"></div></div><div class="bottom"><div class="compose"><textarea rows="2" placeholder="描述客户需求，或输入想找的资料…" id="msg"></textarea><button class="blue" title="发送" onclick="send()"><svg   class="i"   xmlns="http://www.w3.org/2000/svg"   width="24"   height="24"   viewBox="0 0 24 24"   fill="none"   stroke="currentColor"   stroke-width="2"   stroke-linecap="round"   stroke-linejoin="round" >   <path d="m5 12 7-7 7 7" />   <path d="M12 19V5" /> </svg></button></div><small>当前为 MaaS 嵌入效果演示，使用本地示例资料。请核对原文后使用。</small></div></section>
+<script src="portal.js"></script><script src="conversation.js"></script></html>

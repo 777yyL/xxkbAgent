@@ -1,0 +1,29 @@
+.collections{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.collections button{position:relative;text-align:left;justify-content:space-between;padding:20px 20px 21px 23px;border:1px solid var(--border);border-radius:14px;background:linear-gradient(115deg,white 0%,var(--bg));min-height:132px}
+.collections button:hover,.collections .chosen{box-shadow:0 4px 18px #204a8a0d;border-color:var(--ink);color:var(--ink)}
+.collections b{font-size:19px;display:block;margin-bottom:8px}
+.collections small{display:block;color:#637792;line-height:1.55}
+.collections strong{display:block;font-size:12px;font-weight:500;margin-top:12px;color:var(--ink)}
+.collections svg.i{width:62px;height:62px;transform:rotate(-8deg);color:var(--ink);stroke-width:1.3;fill:var(--border);filter:drop-shadow(0 6px 6px #19387016)}
+#subdirs:not(:empty){display:flex;gap:14px;align-items:center;margin:20px 0 0}
+#subdirs button{background:white;border:1px solid #e1e9f4;border-radius:8px;padding:8px 14px}
+#subdirs .active{color:#2168ec;background:#eaf3ff;border-color:#cfe3ff}
+#subdirs svg.i{fill:#ffe4a3;color:#e0ac49}
+.content{margin-top:20px}.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+.categories button:first-child{margin-right:5px}
+.bar .controls:first-child{width:44%}
+.cover{position:relative}
+.cover .kind{position:absolute;top:10px;left:10px;font-size:11px;color:white;background:#152d51ae;padding:4px 8px;border-radius:5px;display:flex;gap:4px;align-items:center}
+.kind .i{height:13px;width:13px}
+.caption .row button:first-of-type{margin-left:auto}
+.caption .row{gap:9px}
+.caption .row span:last-of-type{white-space:nowrap}
+.readText{padding:42px 54px;font-size:16px;line-height:2;color:#435875}
+.readText h1{font-size:26px;margin:0;color:#12294e}
+.readText h2{margin:24px 0 4px;font-size:18px}
+.readText p{margin:6px 0}
+.readText .lead{margin:25px 0;background:#f2f7ff;border-left:3px solid #4986f4;padding:15px 20px;font-size:15px}
+.readText a{color:white;text-decoration:none;display:inline-flex;margin-top:22px}
+#results .grid{grid-template-columns:30px minmax(0,1fr) 15% 14% 10% 110px}
+@media(max-width:1250px){.collections button{padding:15px}.collections svg.i{width:44px}.collections small{font-size:12px}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cover .kind{top:6px;left:6px;padding:3px 6px;font-size:10px}

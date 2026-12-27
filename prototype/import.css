@@ -1,0 +1,46 @@
+.imp .panel{padding:24px;margin-bottom:18px}
+.imp .wizard{display:flex;align-items:center;padding:23px 4%;gap:16px}
+.wizard span{display:flex;align-items:center;gap:10px;font-size:15px;color:#8593a9}
+.wizard b{height:31px;width:31px;display:grid;place-items:center;background:#f0f3f8;border-radius:50%;font:600 15px Arial}
+.wizard i{flex:1;background:#e4ebf5;height:2px}
+.wizard .now,.wizard .done{color:#2469e9;font-weight:600}.wizard .now b{background:#2368ef;color:white;box-shadow:0 0 0 5px #edf4ff}.wizard .done b{background:#e8f1ff}.wizard .done+i{background:#91baff}
+.imp h2{font-size:17px}.imp p{color:#687c99;line-height:1.75;font-size:13px;margin:6px 0}
+.imp .zone{background:linear-gradient(110deg,#f6faff,#f0f6ff);border:1.5px dashed #9bbffb;border-radius:12px;display:flex;align-items:center;flex-direction:column;justify-content:center;text-align:center;padding:32px 0;margin-top:20px}
+.zone h2{font-size:20px;margin-top:14px}.zone .actions{margin-top:16px}.zone .primary,.zone .btn{padding:0 23px;height:42px}
+.zone .art{width:128px;filter:drop-shadow(0 10px 12px #4083e324)}
+.imp .try{display:flex;align-items:center;gap:14px;padding-top:22px}
+.try .icon,.tipIcon{display:grid;place-items:center;background:#edf4ff;color:#2673ea;width:43px;height:43px;border-radius:12px;flex-shrink:0}
+.try .icon svg,.tipIcon svg{width:22px;height:22px}.try button{margin-left:auto;color:#2168ed}.try p{margin:2px 0}
+.guides{display:grid;grid-template-columns:repeat(3,1fr);margin-top:20px;gap:24px}
+.guide{display:flex;gap:13px}.guide p{margin-bottom:0}.guide h3{font-size:14px}.guide+.guide{border-left:1px solid #e8edf5;padding-left:22px}
+.imp .workspace{display:grid;grid-template-columns:24% 1fr;gap:18px;align-items:stretch}
+.imp .workspace .panel{padding:20px;min-width:0}
+.imp .tree button{justify-content:flex-start;width:100%;height:43px;text-align:left;border-radius:7px;margin:2px 0;padding:0 10px;overflow:hidden;font-size:13px}
+.imp .tree button span,.clip{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.imp .tree button.selected{background:#eaf2ff;color:#2168eb;font-weight:600}
+.imp .tree button small{margin-left:auto}.imp .tree .i{fill:#ffde95;color:#e9a737}
+.imp .tree .selected .i{fill:#bbd7ff;color:#377be8}
+.imp .tree h2{margin-bottom:17px}
+.imp .tree label{font-size:13px;display:block;border-top:1px solid #e6ecf5;margin:18px 0 8px;padding-top:17px}
+.imp .mapFields{display:grid;grid-template-columns:1.2fr 1fr 1fr auto;align-items:end;gap:10px;background:#f5f8fd;border-radius:10px;padding:15px;margin-top:18px}
+.imp .mapFields label{font-size:13px;color:#50657f;min-width:0}
+.imp .mapFields input,.imp select,.imp .mapFields button{min-width:0;max-width:100%;font-size:13px;height:36px;border-radius:6px;padding:0 9px}
+.imp .mapFields input,.imp .mapFields select{width:100%;display:block;margin-top:8px}
+.imp .mapFields button{background:#e5efff;border:0;color:#1b62db}
+.imp .records{margin-top:16px;max-height:542px;overflow:auto}
+.imp .record{display:grid;grid-template-columns:40% 24% 21% 15%;min-height:62px;border-bottom:1px solid #ebeff6;align-items:center;gap:0;font-size:13px;color:#50627c}
+.imp .record>*{min-width:0;padding:0 7px;overflow-wrap:anywhere}
+.imp .record .file{gap:9px}
+.imp .record .file strong{font-size:13px}.imp .record .doc{min-width:26px;height:31px;font-size:11px}
+.imp .record.head{position:sticky;top:0;background:#f5f8fc;min-height:39px;border:0;border-radius:6px;color:#69809a;z-index:1}
+.imp .record .pill{justify-self:start;margin-left:6px;padding:4px 8px}
+.imp .foot{padding:16px 21px}.imp .foot small{font-size:13px}
+.imp .record.check{grid-template-columns:35% 29% 18% 18%}
+.imp .counts{display:flex;gap:12px;margin:18px 0}
+.imp .counts div{flex:1;padding:14px 18px;background:#f5f8fc;border-radius:10px;color:#617695}
+.imp .counts b{display:block;color:#193251;font:600 25px Arial;margin-top:6px}
+.imp .counts .warn{background:#fff6e8}.imp .counts .warn b{color:#ca7616}
+.imp .result{display:flex;align-items:center;gap:15px}.result .tipIcon{color:#0ca678;background:#dcf7ee;border-radius:50%}
+.imp .link{color:#2168eb}
+.imp progress{accent-color:#2168eb;width:100%}
+@media(max-width:1250px){.imp .workspace{grid-template-columns:22% 1fr;gap:10px}.imp .workspace .panel{padding:13px}.imp .record{font-size:12px}.imp .record .pill{padding:3px 4px;margin:0}.imp .mapFields{padding:10px;gap:6px}}

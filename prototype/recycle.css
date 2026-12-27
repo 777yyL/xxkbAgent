@@ -1,0 +1,43 @@
+.binBanner{display:flex;align-items:center;gap:22px;border:1px solid #d5e5fc;background:linear-gradient(110deg,#eaf3ff,#f3f8ff);padding:19px 26px;border-radius:13px;margin-bottom:20px}
+.binBanner>svg{width:77px;flex-shrink:0;filter:drop-shadow(0 5px 5px #3476cf1c)}
+.binBanner h2{font-size:17px;font-weight:600}
+.binBanner strong{color:#2168ec}
+.binBanner p{font-size:13px;line-height:1.75;color:#617998;margin:6px 0 0}
+.binBanner .btn{margin-left:auto;background:#ffffffb0;color:#2366dc;border-color:#cddffc;flex-shrink:0}
+.binTabs{display:flex;align-items:center;border-bottom:1px solid #e8eef6;gap:28px}
+.binTabs button{height:60px;font-size:15px;color:#516581;position:relative}
+.binTabs button.selected{color:#1764ea;font-weight:600}
+.binTabs .selected:after{content:'';position:absolute;bottom:-1px;height:3px;border-radius:4px;width:100%;background:#2168ec}
+.binTabs b{background:#f1f4f9;font-size:12px;padding:2px 7px;border-radius:7px;color:#647893}
+.binTabs .selected b{color:#2168ec;background:#eaf2ff}
+.binTabs small{margin-left:auto}
+.binBox .filters{padding:18px 0}
+.binBox .search{max-width:330px}
+.binBox .filters select{min-width:120px}
+.binBox .sortBin{margin-left:auto}
+.binRow{display:grid;grid-template-columns:4% 28% 17% 9% 13% 14% 15%;min-height:71px;align-items:center;color:#50627c;font-size:13px;border-bottom:1px solid #edf1f7}
+.binRow>div{min-width:0;padding-right:8px}
+.binRow:hover,.binRow:has(input:checked){background:#f7faff}
+.binRow.head{background:#f4f7fc;min-height:42px;border-radius:7px;color:#627590;border:none}
+.binRow input{justify-self:center}
+.binRow .actions{gap:16px}
+.binRow .restore,.binBulk button:first-child{color:#2168ec}
+.binRow .remain{display:flex;gap:5px;align-items:center;font-size:12px;margin-top:5px;color:#7a8ca5}
+.binRow .soon{color:#d47315}
+.binRow .remain svg{width:13px;height:13px}
+.binRow .file{cursor:pointer}
+.binRow .missing{display:block;color:#ce751a;font-size:12px;margin-top:4px}
+.binFooter{padding:18px 0;color:#69809a;font-size:13px}
+.binBulk{background:#eef5ff;padding:11px 15px;border-radius:8px;margin-bottom:10px;color:#2464bf}
+.binEmpty{text-align:center;padding:72px;color:#8192a9}
+.binEmpty svg.i{display:block;margin:0 auto 15px;width:38px;height:38px}
+.binPrompt{display:flex;align-items:center;gap:12px;padding:14px;background:#f4f7fb;border-radius:9px;margin:18px 0;color:#334c6c;overflow-wrap:anywhere}
+.binPrompt small{display:block;margin-top:5px}
+.binPrompt svg.i{width:22px;height:22px;color:#2068eb}
+.binButtons{justify-content:flex-end;margin-top:20px}
+.binButtons .red{background:#d94343;color:white;border:1px solid #d94343}
+.binButtons .red:disabled{opacity:.45}
+.binWarning{padding:12px;background:#fff2ef;color:#b74537;border-radius:8px;font-size:13px;line-height:1.8}
+.binLocations{max-height:230px;overflow:auto}
+.binLocations select{display:block;width:100%;margin-top:7px}
+@media(max-width:1250px){.binRow{font-size:12px;grid-template-columns:4% 26% 17% 8% 13% 15% 17%}.binRow .actions{gap:9px}.binBox .filters select{min-width:92px}.binRow .file strong{font-size:12px}}

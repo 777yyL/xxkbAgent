@@ -1,0 +1,66 @@
+body{background:#f5f7fb}
+a{color:inherit;text-decoration:none}
+a:hover{color:#2168ec}
+.blue,.light,.endBtns,.itemActions,.resultsTop,.findBar,.portalHead,.sideItem,.resource,.profileRow,.profileUser,.profileTools,.pills,.sEntry,.suggest,.compose,.askTop,.qTools,.prompt{display:flex;align-items:center;gap:12px}
+.blue,.light{justify-content:center;height:40px;padding:0 18px;font-size:14px;border-radius:8px;white-space:nowrap;gap:7px;cursor:pointer}
+.blue{background:#2168ed;color:white!important}
+.light{background:#edf4ff;color:#2168ed}
+.endBtns{justify-content:flex-end;margin-top:18px}
+.itemActions{color:#6e829e;gap:18px;flex-shrink:0}
+.gold svg{fill:#ffb62e;color:#ffb62e}
+.paperIcon{display:grid;place-items:center;flex:none;width:34px;height:40px;color:white;font:bold 12px Arial;border-radius:5px;clip-path:polygon(0 0,70% 0,100% 24%,100% 100%,0 100%);position:relative}
+.paperIcon:after{content:'';position:absolute;top:0;right:0;border:5px solid #ffffff50}
+.findBar{padding:26px 0;justify-content:center}
+.findBar form{width:64%;height:52px;padding-left:17px}
+.findBar .light{height:50px;border:1px solid #dae7ff;background:#eaf1ff}
+.portalLayout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:20px;align-items:start;margin-bottom:32px}
+.portalLeft{padding:20px 17px}
+.portalLeft h3{margin:21px 10px 9px;font-size:14px}
+.portalLeft hr{border:0;border-bottom:1px solid #edf1f7;margin:17px 0}
+.sideItem{width:100%;padding:0 12px;height:38px;justify-content:space-between;font-size:13px;border-radius:7px;color:#4f627d}
+.sideItem:hover,.sideItem.on{background:#ebf3ff;color:#2067ec}
+.sideItem.on:after{display:none}
+.sideItem small{font-size:12px;color:inherit}
+.portalLeft select,.profileTools select{border:1px solid #dae4f1;background:white;border-radius:7px;padding:8px;color:#536783;max-width:100%;font:inherit}
+.portalLeft select{width:100%;margin-top:8px}
+.portalRight{padding:0 24px 18px}
+.resultsTop{justify-content:space-between;min-height:64px;border-bottom:1px solid #e8eef6}
+.resultsTop b{color:#2168ec}
+.resultsTop .tabs button{font-size:14px;padding:22px 0;font-weight:500}
+.resultsTop .tabs{gap:20px}
+.sEntry{gap:17px;padding:20px 0;border-bottom:1px solid #edf1f7}
+.sEntry input,.pickAll{accent-color:#2168ec;width:15px;height:15px;flex:none;margin:0}
+.sEntry .paperIcon{align-self:flex-start;margin-top:2px}
+.grow{flex:1;min-width:0}
+.entryTitle{font-weight:600;font-size:16px;display:inline-block}
+mark{background:none;color:#2168ec}
+.sEntry p{font-size:13px;color:#647893;margin:9px 0;line-height:1.55}
+.pills{gap:8px;flex-wrap:wrap;font-size:12px;color:#7a8ba4}
+.pills i{font-style:normal;background:#f2f5fa;color:#677991;padding:3px 7px;border-radius:5px}
+.pills .type{background:#ebf2ff;color:#2464d9}
+.pills .i{height:14px;width:14px}
+.paging{display:flex;justify-content:space-between;align-items:center;padding-top:17px}
+.paging div{display:flex;gap:6px}
+.paging button{justify-content:center;border:1px solid #dee6f2;border-radius:6px;height:31px;min-width:31px;padding:0 6px}
+.paging .active{color:white;background:#2168ec;border-color:#2168ec}
+.empty{text-align:center;color:#647791;padding:65px 15px}
+.empty .light{display:inline-flex;margin-top:12px}
+.profileUser{margin:28px 0 20px;gap:17px;padding:24px 30px;background:linear-gradient(110deg,#e1efff,#f2f8ff);border-radius:14px;border:1px solid #dceaff}
+.profileUser h2{margin-bottom:6px}
+.avatarLarge{background:#317af0;width:58px;height:58px;border:3px solid white;display:grid;place-items:center;color:white;font-size:22px;border-radius:50%}
+.profileUser .score{padding:0 32px;text-align:center;border-left:1px solid #dce7f7}
+.score strong{display:block;font:600 24px Arial;margin-bottom:4px}
+.profileTools{padding:18px 0}
+.profileTools label{display:flex;align-items:center;gap:8px;border:1px solid #dfe6f2;border-radius:7px;padding:10px 12px;color:#8192a9;width:315px}
+.profileTools input{width:100%;font-size:13px;padding:0;color:#253a56}
+.profileRow{height:79px;border-bottom:1px solid #ecf1f8;gap:16px}
+.profileRow .entryTitle{font-size:14px;margin-bottom:6px}
+.profileRow small{font-size:12px;margin-right:18px}
+#agent{width:100%;height:calc(100vh - 74px);border:none;display:block}
+#fallback{text-align:center;padding:30px}
+#fallback a{color:#2168ec;margin-left:20px}
+[hidden]{display:none!important}
+.portalLeft .row .muted{width:auto;padding:0;white-space:nowrap;height:auto}
+.portalLeft .row h2{white-space:nowrap}
+.portalLeft{position:static}
+@media(max-width:1250px){.portalLayout{grid-template-columns:208px minmax(0,1fr);gap:14px}.portalRight{padding:0 16px 18px}.pills{font-size:11px}}

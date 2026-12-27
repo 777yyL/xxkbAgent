@@ -1,0 +1,41 @@
+.sectorGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:20px}
+.sectorTile{display:block;position:relative;text-align:left;background:white;border-radius:13px;border:1px solid #e1e8f3;padding:19px 20px;overflow:hidden}
+.sectorTile:hover,.sectorTile.selected{border-color:var(--tone);background:linear-gradient(110deg,white,var(--soft));color:#192e4e}
+.sectorTile.selected{box-shadow:0 0 0 1px var(--tone) inset,0 5px 16px #2560c40b}
+.sectorTile .tick{position:absolute;bottom:0;right:0;color:white;background:var(--tone);padding:4px 5px 2px 6px;border-radius:12px 0 0}
+.tick svg.i{width:14px;height:14px}
+.sFlex,.sIcon,.sStaff,.sChoice,.sNote{display:flex;align-items:center}
+.sFlex{gap:12px;min-width:0}
+.sIcon{width:44px;height:44px;justify-content:center;flex-shrink:0;border-radius:13px;background:var(--soft);color:var(--tone)}
+.sIcon svg.i{width:25px;height:25px}
+.sectorTile b{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sectorTile p{margin:16px 0 0;color:#6b7f99;font-size:13px}.sectorTile p strong{color:#263d5e;font-weight:600;font-size:15px}
+.sectorBox{padding:24px}.sectorBox h2{font-size:18px;overflow-wrap:anywhere}
+.sectorIntro{border-radius:11px;padding:20px 22px;background:linear-gradient(105deg,var(--soft),#f8faff);margin-bottom:24px;position:relative;overflow:hidden}
+.sectorIntro .row{position:relative;gap:14px}
+.sectorIntro .actions{flex-shrink:0}
+.sectorIntro p{font-size:13px;margin:9px 0 0;color:#617693;max-width:620px;line-height:1.75;overflow-wrap:anywhere}
+.sectorIntro .btn,.sectorBox>.row button{height:34px;padding:0 12px;font-size:13px}
+.sectorIntro .btn:last-child{padding:0 8px}
+.sRow{display:grid;align-items:center;grid-template-columns:23% 22% 14% 15% 13% 13%;min-height:64px;border-bottom:1px solid #edf1f7;font-size:13px;color:#516584}
+.sRow.head{background:#f4f7fc;min-height:41px;border-radius:7px;border:0;margin-top:16px;color:#627590}
+.sRow>span:first-child,.sRow>.sFlex{padding-left:15px}
+.sRow .sFlex{color:#1f3658;font-size:14px;overflow-wrap:anywhere;padding-right:10px}
+.sRow .sFlex svg{color:#eaae46;fill:#ffdf91}
+.sCount{display:flex;align-items:center;gap:10px}
+.sCount i{width:46%;height:6px;border-radius:5px;background:#edf2fa;overflow:hidden}.sCount i b{height:100%;display:block;background:var(--tone);opacity:.74;border-radius:5px}
+.sRow .actions{gap:16px}.sRow .edit{margin:0}.sRow .pill{justify-self:start}
+.sRow .actions button:disabled{opacity:.25}
+.sStaff{gap:20px;padding:18px 0 0}.sStaff .sFlex{gap:7px}.sStaff .avatar{width:29px;height:29px;font-size:13px}.sStaff .sFlex:nth-child(2n) .avatar{background:#e2f8f2;color:#138c77}.sStaff .sFlex:nth-child(3n) .avatar{background:#f1edff;color:#7952d4}
+.sectorPeople{margin-top:18px;padding:21px 24px}.sectorPeople small{font-weight:400;margin-left:12px}
+.sNote{font-size:13px;color:#687d99;gap:7px;margin-top:18px}
+.sChoice{gap:12px;margin:9px 0 20px}.sChoice button{border:2px solid transparent}.sChoice button.picked{border-color:var(--tone)}
+.sPreview{height:120px;border-radius:12px;background:linear-gradient(115deg,#f7faff,var(--soft));border:1px solid #e0e9fa;padding:17px;margin:10px 0 14px;overflow:hidden}
+.sPreview img{width:100%;height:100%;object-fit:cover}.sPreview.hasPic{padding:0}
+.sPreview p{font-size:13px;color:#506480;overflow-wrap:anywhere;margin:7px 0}
+.sUploader{display:flex;align-items:center;gap:13px;font-size:13px;margin-bottom:22px}
+.sUploader label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.sOrder{padding:14px 0;border-bottom:1px solid #edf1f7}.sOrder .actions{margin-left:auto}
+.sPeopleRow{display:flex;align-items:center;gap:10px;padding:15px 0;border-bottom:1px solid #edf1f7;cursor:pointer}.sPeopleRow small{margin-left:auto}
+#sError{color:#c6433e;margin:12px 0}
+@media(max-width:1250px){.sectorTile{padding:15px 13px}.sectorGrid{gap:10px}.sectorBox{padding:16px}.sectorTile p{font-size:12px}.sectorTile p strong{font-size:13px}.sRow .actions{gap:9px}}

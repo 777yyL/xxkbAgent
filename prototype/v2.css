@@ -1,0 +1,54 @@
+header{gap:clamp(16px,2.1vw,36px)!important}
+header .globalFind{margin-left:auto;display:flex;align-items:center;width:clamp(145px,14vw,235px);height:36px;border-radius:20px;padding:0 12px;border:1px solid #e1e9f4;background:#f6f9fd;box-shadow:none;color:#7187a6}
+.globalFind input{width:100%;font-size:13px;padding:0 7px;min-width:0}
+header .globalFind .i{width:16px!important;height:16px!important}
+header .globalFind+.admin{margin-left:0}
+header .user{margin-left:0}
+html[data-role="3"] .admin,html[data-role="3"] [title="编辑标签"]{display:none!important}
+body.present #pickTray{display:none!important}
+#results button[hidden],#results input[hidden]{display:none!important}
+#pickTray{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);width:min(870px,85vw);display:flex;gap:14px;align-items:center;padding:14px 18px;background:#fff;border-radius:15px;box-shadow:0 10px 38px #123e8333,0 1px 5px #1f56ae19;border:1px solid #cfe0fc;z-index:20}
+#pickTray[hidden]{display:none}
+#pickTray .trayIcon{background:#e8f1ff;color:#2168ec;width:42px;height:42px;display:grid;place-items:center;border-radius:11px}
+#pickTray strong{display:block;color:#1c3659;font-size:15px;margin-bottom:3px}
+#pickTray small{font-size:12px}
+#pickTray button,.vbtn{border-radius:8px;padding:10px 14px;font-size:14px;line-height:20px}
+#pickTray .primary,.vbtn.primary{background:#2068eb;color:white}
+.vbtn{background:#edf4ff;color:#205ec4;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.trayRow{display:flex;gap:12px;align-items:center;padding:16px 0;border-bottom:1px solid #edf1f7}
+.trayRow small{display:block;margin-top:4px}
+.trayRow .paperIcon{font-size:11px;color:white;border-radius:5px;padding:9px 7px}
+.withTray{padding-bottom:115px}
+#intent{display:flex;gap:9px;align-items:center;justify-content:center;margin:-9px auto 23px;color:#6b7b91;font-size:13px}
+#intent button{background:#e5efff;color:#155edc;padding:6px 12px;border-radius:16px}
+#intent:empty{display:none}
+#intent .unmatched{color:#ae5d0c;background:#fff0d9;border-radius:8px;padding:7px 12px}
+#app .sEntry:has(input:checked){background:#f4f9ff;box-shadow:inset 3px 0 #2975ef}
+#app .sEntry{padding:18px 12px}
+#app .sEntry .pills{gap:7px}
+.item input{opacity:1!important;top:9px!important;right:9px!important;width:18px!important;height:18px!important}
+.item:has(input:checked){box-shadow:0 4px 16px #246ce620}
+#library .foot #batch{display:none}
+#library .foot{justify-content:start;gap:20px}
+#library .bar{padding:14px 0}
+#library .banner{height:104px;padding:16px 24px}
+#library .banner>svg{height:115px}
+#library .path{height:51px}
+#library .categories button{height:52px}
+#reader .filebar{gap:10px}
+#reader #fileTitle{flex:1}
+#reader .details .row{gap:12px}
+#reader .details .row small{flex:none}
+.related{display:block;color:#315d9d;font-size:13px;text-decoration:none;padding:10px 0;line-height:1.55;border-bottom:1px solid #edf1f7}
+.related:hover{color:#165bea}
+.related small{display:block;font-size:12px}
+.item .caption .tagrow{margin-bottom:10px}
+.tipMsg{position:fixed;bottom:118px;left:50%;transform:translateX(-50%);background:#193151;color:white;padding:13px 22px;border-radius:9px;z-index:25}
+@media(max-width:1250px){header{gap:15px!important}header .brand{font-size:18px}header button{font-size:14px!important}}
+.intentBar:not(:empty){display:flex;align-items:center;gap:10px;margin:0 0 18px;font-size:13px;color:#57708e}
+.intentBar button{background:#e5efff;border:1px solid #d5e5ff;color:#185ace;padding:5px 12px;border-radius:20px;font-size:13px}
+.intentBar .off{background:white;color:#8693a4}
+#batch[hidden]{display:none}
+header>button,header .brand{white-space:nowrap}
+@media(max-width:1400px){nav header{gap:16px!important}header .globalFind{width:146px}}
+@media(max-width:1190px){nav header{gap:12px!important}header .globalFind{width:126px}}

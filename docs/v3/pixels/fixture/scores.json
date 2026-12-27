@@ -1,0 +1,17 @@
+{
+  "industry": {
+    "different": 52700,
+    "percent": 5.02,
+    "mae": 2.087
+  },
+  "common": {
+    "different": 28767,
+    "percent": 2.74,
+    "mae": 1.06
+  },
+  "overview": {
+    "different": 16938,
+    "percent": 1.61,
+    "mae": 0.346
+  }
+}

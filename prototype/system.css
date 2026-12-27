@@ -1,0 +1,67 @@
+.sysPanel{padding:0 22px 18px}
+.sysFilters,.sysPerson,.sysBadges,.sysActions,.sysLegend,.sysRange,.sysIdentity,.sysGrant,.sysKPIs,.sysHelp,.sysDate,.sysHead,.sysOrigin{display:flex;align-items:center;gap:12px}
+.sysFilters{padding:20px 0}
+.sysFilters .search{max-width:320px}
+.sysFilters select,.sysRange select{min-width:118px;font-size:13px}
+.sysFilters .muted{margin-left:auto}
+.sysRow{display:grid;align-items:center;font-size:13px;color:#506480;min-height:77px;border-bottom:1px solid #ecf0f7;grid-template-columns:20% 19% 23% 24% 14%}
+.sysRow.head{background:#f4f7fc;min-height:42px;border-radius:7px;border:0;color:#627590}
+.sysRow>*{padding-right:10px;overflow-wrap:anywhere;min-width:0}
+.sysRow>:first-child{padding-left:12px}
+.sysRow .sysPerson{gap:10px}
+.sysPerson b{color:#243957;display:block;font-weight:500;font-size:14px}
+.sysPerson small{margin-top:5px;display:block}
+.sysPerson .avatar{background:var(--bg);color:var(--ink);flex:none}
+.sysBadges{flex-wrap:wrap;gap:5px}
+.sysBadge{display:inline-flex;font-size:12px;color:var(--ink);background:var(--bg);border-radius:5px;padding:4px 8px;align-items:center;gap:5px}
+.sysActions button,.sysLink{color:#2168ec;text-align:left;justify-content:start}
+.sysHelp{font-size:13px;color:#5c7496;line-height:1.75;background:#f3f8ff;padding:13px 15px;border-radius:8px;margin-top:18px}
+.sysHelp svg{color:#347aec}
+.sysIdentity{padding:18px;background:#f2f7ff;border-radius:10px;justify-content:space-between;margin-bottom:20px}
+.sysGrant{gap:8px;margin:12px 0}
+.sysGrant select{min-width:0;width:125px;font-size:13px;padding:0 6px}
+.sysGrant select+select{flex:1}
+.sysGrant button{color:#8e9bb0}
+.sysCheck{display:flex;gap:15px;flex-wrap:wrap;margin:15px 0 24px}
+.sysCheck label{font-size:13px;color:#4b617e}
+.sysOrigin{margin-top:22px;border-top:1px solid #ecf0f7;padding-top:18px}
+.sysOrigin select{min-width:0;flex:1;font-size:13px}
+.sysCap{padding:14px;background:#f6f9fd;margin-top:13px;border-radius:8px;font-size:13px;line-height:1.85;color:#546984}
+.sysCap b{color:#1e5bbb}
+.sysKPIs{gap:16px;margin-bottom:18px}
+.sysKPIs .tile{flex:1;padding:19px;min-width:0}
+.sysKPIs .tile .icon{flex-shrink:0}
+.sysPanel h2{font-size:17px}
+.sysHead{justify-content:space-between;margin-bottom:18px}
+.sysRange{gap:8px}
+.sysRange .seg{background:#e8eef8;padding:4px;border-radius:8px;display:flex}
+.sysRange .seg button{padding:7px 12px;color:#5c7090;font-size:13px;border-radius:6px}
+.sysRange .seg .picked{color:#2168ec;background:white;box-shadow:0 1px 5px #14387212}
+.sysCharts{display:grid;grid-template-columns:1.65fr 1fr;gap:18px;margin-bottom:18px}
+.sysCharts section{padding:21px;min-width:0}
+.sysLegend{font-size:12px;color:#647994}
+.sysLegend i{width:9px;height:9px;border-radius:3px;display:inline-block;margin-right:5px}
+.sysPlot{display:block;width:100%;margin-top:12px}
+.sysBar{display:grid;grid-template-columns:21% 1fr 18%;align-items:center;font-size:13px;width:100%;gap:10px;margin:19px 0;text-align:left;color:#455f82}
+.sysBar i{height:9px;border-radius:5px;background:#f0f4fb}
+.sysBar b{display:block;height:100%;border-radius:5px}
+.sysBar strong{text-align:right;font-weight:500}
+.sysTable .sysRow{grid-template-columns:36% 21% 14% 14% 15%;min-height:54px}
+.sysTable .sysRow.head{min-height:40px}
+.sysTable .row{padding:18px 0}
+.sysTable button span:last-child{text-align:right}
+.sysTable button{width:100%;text-align:left}
+.sysTable button:hover{background:#f8faff}
+.sysAudit .sysRow{grid-template-columns:20% 13% 14% 14% 30% 9%;min-height:66px}
+.sysAudit .sysRow.head{min-height:42px}
+.sysAudit .sysFilters .search{max-width:285px}
+.sysDate input:not([type=checkbox]){width:142px;font-size:13px;padding:0 8px}
+.sysAudit .sysPerson .avatar{width:30px;height:30px}
+.sysDetail{display:grid;grid-template-columns:95px 1fr;gap:17px;font-size:14px;color:#2e4666;margin-bottom:24px}
+.sysDetail label{color:#7b8da6}
+.sysChange{background:#f6f8fc;padding:15px;margin-top:15px;border-radius:9px;white-space:pre-line;overflow-wrap:anywhere;font-size:13px;line-height:1.8}
+.sysChange.after{background:#edf5ff;color:#185ab9}
+.sysChange small{display:block;margin-bottom:6px}
+.sysRow .doc{min-width:25px;height:30px;font-size:11px}
+.sysPages{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+@media(max-width:1250px){.sysPanel{padding:0 12px 14px}.sysFilters{gap:6px}.sysFilters select,.sysRange select{min-width:95px;padding:0 6px}.sysDate{gap:3px}.sysDate input:not([type=checkbox]){width:126px}.sysRow,.sysActions{font-size:12px;gap:0}.sysActions{gap:8px}.sysKPIs .tile{padding:14px}.sysRange .seg button{padding:6px}.sysBadges{gap:3px}.sysCharts section{padding:16px}.sysPerson .avatar{width:30px;height:30px}.sysPanel .search{padding:0 8px}}
