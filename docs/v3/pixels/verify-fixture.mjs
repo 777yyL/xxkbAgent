@@ -85,6 +85,7 @@ try {
   }
   await p.route('**/api/**', (route) => {
     const endpoint = new URL(route.request().url()).pathname.slice(5)
+    if (endpoint === 'access/events') return route.fulfill({ contentType: 'text/event-stream', body: 'data: 1\n\n' })
     assert(Object.hasOwn(responses, endpoint))
     return route.fulfill({ json: responses[endpoint] })
   })
@@ -112,6 +113,39 @@ try {
       assert.deepEqual(cards, ['98', '98', '33', '140,403', '59,063'])
       assert.equal(await p.locator('.matrix tr:last-child button').last().innerText(), '86')
     } else assert.equal(await p.locator('.docGrid .cover').count(), id === 'common' ? 12 : 8)
+    if (process.argv.includes('--functional')) {
+      if (id === 'industry') {
+        for (const type of ['解决方案', '软硬件配单']) {
+          await p.locator('.typeTabs button').filter({ hasText: type }).first().click()
+          await p.locator('.docrow input[type=checkbox]').first().check()
+        }
+        await p.getByLabel('切换列表').click()
+        assert.equal(await p.locator('.tray b').innerText(), '已选 2 份 · 35.0 MB')
+        await p.locator('.tray summary').click()
+        await p.locator('.tray details button').first().click()
+        assert.equal(await p.locator('.tray b').innerText(), '已选 1 份 · 2.4 MB')
+        await p.getByLabel('切换卡片').click()
+        await p.locator('.tray').getByText('清空').click()
+        console.log('AC20 OK')
+      }
+      if (id === 'overview') {
+        const total = await p.locator('.matrix tr:last-child button').last().boundingBox()
+        assert.ok(total.y + total.height <= 768 && total.x + total.width <= 1366)
+        const cell = p.getByLabel('执法办案 解决方案 2 份', { exact: true })
+        await cell.click()
+        assert.equal(await p.locator('.breakdown .line small').count(), 2)
+        const [tab] = await Promise.all([
+          p.waitForEvent('popup'),
+          p.locator('.breakdown .line').first().click(),
+        ])
+        await tab.waitForURL(/\?item=.+/)
+        await tab.close()
+        await p.locator('.breakdown .row button').click()
+        assert.ok(await cell.isVisible())
+        console.log('AC35 OK')
+      }
+      continue
+    }
     const image = await p.screenshot({ path: root + 'fixture/' + id + '.png' })
     const ref = fs.readFileSync(root + 'ref/' + id + '.png')
     const result = await p.evaluate(
@@ -161,7 +195,7 @@ try {
     console.log(id, score)
   }
   assert.deepEqual(errors, [])
-  fs.writeFileSync(root + 'fixture/scores.json', JSON.stringify(scores, null, 2))
+  if (!process.argv.includes('--functional')) fs.writeFileSync(root + 'fixture/scores.json', JSON.stringify(scores, null, 2))
 } finally {
   await browser.close()
 }

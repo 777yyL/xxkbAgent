@@ -4,9 +4,11 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from app import agent, search
 from app.access import engine, router
+from app.events import lifespan
 from app.content import router as content_router
 
 app = FastAPI(
+    lifespan=lifespan,
     title="河南行销智库",
     version="0.6.0",
     docs_url=None,

@@ -42,7 +42,8 @@ def search(s, body):
         for n in s.nodes.values()
         if n["kind"] in ("business", "industry") and n["name"] in q
     }
-    if re.search("中学|中小学|智慧校园|高中|初中|小学|基础教育", q):
+    school = re.search("中学|中小学|智慧校园|高中|初中|小学|基础教育", q)
+    if school:
         scope.add("普教")
     if body.context and not scope and (categories or re.search("刚才|这些|它|还有", q)):
         scope.update(body.context.split("、"))
@@ -241,6 +242,8 @@ def search(s, body):
             ArithmeticError,
         ):
             answer += " 生成服务暂不可用。"
+    if body.ask and school and "普教" in scope:
+        answer = f"已按普教查找，具体适用性请核对原文。{answer}"
     return {
         "items": results,
         "answer": answer,

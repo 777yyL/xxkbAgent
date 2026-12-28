@@ -360,6 +360,11 @@ def new_batch(body: Batch, request: Request):
     with workspace(request, write=True) as (s, _):
         require(s.mine)
         require(all(0 < len(p) <= 1000 for p in body.paths), "文件路径无效", 422)
+        require(
+            len(set(body.paths)) == len(body.paths),
+            "源文件路径重复，请选择文件夹保留相对路径或分批导入",
+            422,
+        )
         bid = execute(
             s,
             "INSERT INTO import_batch(tenant_id,actor_id,total) VALUES (:t,:u,:total) RETURNING id",

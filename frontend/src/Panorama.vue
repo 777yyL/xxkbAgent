@@ -128,9 +128,10 @@ const columns = computed(() => {
   const used = new Set(
     props.items.filter((i) => i.locations.some((id) => allBusinesses.has(id))).map((i) => i.type_id),
   )
+  const assigned = new Set(props.items.map((i) => i.type_id))
   const order = (name: string) => (core.includes(name) ? core.indexOf(name) : core.length)
   return props.types
-    .filter((t) => used.has(t.id) || t.enabled)
+    .filter((t) => used.has(t.id) || (t.enabled && (core.includes(t.name) || !assigned.has(t.id))))
     .sort((a, b) => order(a.name) - order(b.name))
 })
 function cell(id: string, type = '') {
@@ -229,8 +230,13 @@ const ring = computed(() => {
     return arc
   })
 })
-async function detail(i: Item) {
-  if (document.fullscreenElement) await document.exitFullscreen()
+function detail(i: Item) {
+  const tab = window.open('/?item=' + encodeURIComponent(i.id), '_blank')
+  if (tab) {
+    tab.opener = null
+    return
+  }
+  // Fall back to the existing detail panel when popups are blocked.
   show.value = false
   emit('show', i)
 }
@@ -499,7 +505,7 @@ async function full() {
       <div class="card pad breakdown">
         <div class="row">
           <h2>{{ title }}（{{ chosen.length }} 份）</h2>
-          <span class="spacer" /><button @click="show = false">关闭</button>
+          <span class="spacer" /><button aria-label="关闭" @click="show = false">×</button>
         </div>
         <button class="line" v-for="i in chosen" :key="i.id" @click="detail(i)">
           <span>{{ i.title }}</span><small>{{ path(data.nodes, i.directory_id) }}</small

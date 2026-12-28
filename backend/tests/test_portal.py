@@ -248,7 +248,14 @@ class PortalTest(HttpCase):
             self.call("search", {"q": "执法办案支持华为麒麟990吗"})["items"]
         )
         answer = self.call("search", {"q": "明天拜访中学，找智慧校园方案", "ask": True})
-        self.assertEqual(answer["answer"], "本地协议测试回复")
+        self.assertIn("已按普教查找", answer["answer"])
+        self.assertIn("本地协议测试回复", answer["answer"])
+        follow = self.call("search", {
+            "q": "执法办案支持华为麒麟990吗", "ask": True, "context": answer["context"]
+        })
+        self.assertEqual(follow["items"], [])
+        self.assertNotIn("普教", follow["context"])
+        self.assertIn("无法核实", follow["answer"])
         self.assertEqual(answer["items"][0]["id"], key)
         self.call("items/" + key + "/action", {"action": "offline"})
         self.assertFalse(self.call("search", {"q": "XYZ345"})["items"])
@@ -695,3 +702,60 @@ class PortalTest(HttpCase):
                 with self.assertRaises(HTTPException) as error:
                     manage("sync-mcp", guide, None)
                 self.assertEqual(error.exception.status_code, 502)
+
+    def test_nested_import_conflicts_and_retry(self):
+        paths = ["专项/下级/a.txt", "专项/下级/b.txt", "专项/下级/c.txt"]
+        batch = self.call("batches", {"paths": paths})["id"]
+
+        def submit(row, data, **extra):
+            return self.send(
+                paths[row - 1].split("/")[-1], data, title=f"专项{row}",
+                nested=True, row=row, batch=batch, **extra
+            )
+
+        original = submit(1, b"nested original")["id"]
+        self.assertEqual(submit(2, b"nested original")["result"], "skipped")
+        self.assertEqual(submit(3, b"")["result"], "failed")
+        submit(1, b"changed", status=409)
+        self.assertEqual(submit(3, b"retry success")["result"], "created")
+        rows = self.call("batches")[0]["items"]
+        self.assertEqual([r["result"] for r in rows], ["created", "skipped", "created"])
+        item = next(i for i in self.call("library")["items"] if i["id"] == original)
+        names = {n["name"] for n in self.call("workspace")["nodes"] if n["id"] in item["locations"]}
+        self.assertTrue({"执法办案", "专项", "下级"} <= names)
+        for policy, expected in [("skip", "skipped"), ("rename", "created")]:
+            batch = self.call("batches", {"paths": paths[:1]})["id"]
+            self.assertEqual(submit(1, b"other text", conflict=policy)["result"], expected)
+        self.assertEqual(self.binary("items/" + original + "/file"), b"nested original")
+
+    def test_import_authority_after_revocation(self):
+        account = self.accounts["zhaochen"]
+        grants = [{"role": "file", "directory_id": self.ids[n]} for n in ("执法办案", "普教")]
+        self.write("accounts", **dict(account, grants=grants))
+        try:
+            batch = self.call("batches", {"paths": ["old.txt"]}, user="zhaochen")["id"]
+            self.write("accounts", **dict(account, grants=grants[1:]))
+            self.send("old.txt", b"revoked", user="zhaochen", batch=batch, row=1, status=403)
+            self.send("old.txt", b"revoked", user="zhaochen", status=403)
+            self.send("old.txt", b"revoked", user="wangxue", batch=batch, row=1, status=404)
+            self.send("allowed.txt", b"retained", user="zhaochen", directory_id=self.ids["普教"])
+            for user in ("wangxue", "zhangwei"):
+                self.send("outside.txt", b"outside", directory_id=self.ids["普教"], user=user, status=403)
+        finally:
+            self.write("accounts", **account)
+
+    def test_ambiguous_import_paths(self):
+        self.call("batches", {"paths": ["a.txt", "a.txt"]}, status=422)
+
+    def test_reference_does_not_grant_original_access(self):
+        key = self.send("school.txt", b"school original", directory_id=self.ids["普教"])["id"]
+        path = "items/" + key
+        self.call(path + "/action", {"action": "reference", "target": self.ids["执法办案"]})
+        for user in ("wangxue", "zhangwei"):
+            self.call(path, user=user)
+            self.call(path + "?edit=true", user=user, status=403)
+            self.call(path + "/action", {"action": "offline"}, user=user, status=403)
+            managed = self.call("library?manage=true", user=user)["items"]
+            self.assertNotIn(key, [item["id"] for item in managed])
+        for route in ("library?manage=true", "batches", "agent?draft=true", "audit"):
+            self.call(route, user="zhaochen", status=403)

@@ -37,7 +37,7 @@ import Assistant from './Assistant.vue'
 import DocumentCover from './DocumentCover.vue'
 import Thumbnail from './Thumbnail.vue'
 import Home from './Home.vue'
-import { api, ancestors, path, type Snapshot } from './api'
+import { api, ApiError, ancestors, path, type Snapshot } from './api'
 import {
   binary,
   upload,
@@ -241,12 +241,15 @@ async function run(fn: () => Promise<unknown>) {
     await fn()
   } catch (e) {
     fail(e)
+    if (e instanceof ApiError && e.status === 403 && dialog.value?.open && mode.value === 'edit')
+      emit('reload')
   } finally {
     busy.value = false
   }
 }
 function resetBrowseFilters() {
-  fmt.value = tag.value = ''
+  fmt.value = tag.value = filter.value = ''
+  exactDir.value = false
   since.value = 0
 }
 function reset() {
@@ -370,7 +373,7 @@ const typeTabs = computed(() =>
       }))
     : types.value
         .map((t) => ({ ...t, count: matches.value.filter((i) => i.type_id === t.id).length }))
-        .filter((t) => t.enabled || t.count || filter.value === t.id),
+        .filter((t) => t.count || filter.value === t.id || (t.enabled && !items.value.some((i) => i.type_id === t.id))),
 )
 const expandedActions = ref('')
 // Alternate artwork within a category without changing the order of the catalogue.
@@ -545,6 +548,18 @@ async function editTags(item: Item) {
   await show(item, true)
   tagInput.value?.focus()
 }
+const originalRevoked = computed(
+  () => !!chosen.value && !targets.value.some((n) => n.id === chosen.value?.directory_id),
+)
+watch(targets, (allowed) => {
+  if (!dialog.value?.open || mode.value !== 'edit') return
+  if (originalRevoked.value) {
+    error.value = '你已无权维护这份资料，修改未保存。'
+  } else if (draft.value.directory_id && !allowed.some((n) => n.id === draft.value.directory_id)) {
+    draft.value.directory_id = ''
+    error.value = '原目录已不可用，内容尚未保存。请重新选择有维护权限的目录。'
+  }
+})
 async function save() {
   const i = chosen.value,
     d = draft.value
@@ -707,7 +722,7 @@ async function saveRetention() {
       settings
       @navigate="emit('navigate', $event)"
     />
-    <ImportPanel v-else-if="page === '批量导入'" :data="data" :types="types" />
+    <ImportPanel v-else-if="page === '批量导入'" :data="data" :types="types" @reload="emit('reload')" />
     <Panorama
       v-else-if="page === '知识全景'"
       :items="items"
@@ -1455,6 +1470,7 @@ async function saveRetention() {
         <div class="pair">
           <label
             >所属目录<select required v-model="draft.directory_id">
+              <option disabled value="">请选择所属目录</option>
               <option v-for="n in targets" :key="n.id" :value="n.id">{{ label(n.id) }}</option>
             </select></label
           >
@@ -1489,7 +1505,7 @@ async function saveRetention() {
         <p v-if="error" class="danger">{{ error }}</p>
         <footer>
           <button type="button" @click="dialog?.close()">取消</button
-          ><button :disabled="busy" class="primary">
+          ><button :disabled="busy || originalRevoked || !draft.directory_id" class="primary">
             {{ busy ? '保存中…' : chosen ? '保存修改' : '立即发布' }}
           </button>
         </footer>

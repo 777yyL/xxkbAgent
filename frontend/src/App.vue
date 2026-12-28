@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, onMounted, nextTick } from 'vue'
+import { computed, ref, onMounted, onUnmounted, nextTick } from 'vue'
 import {
   BookOpen,
   Search,
@@ -36,6 +36,7 @@ import {
   type Snapshot,
   type RecordEntry,
 } from './api'
+import { watchAccess } from './accessEvents'
 import LibraryView from './LibraryView.vue'
 import Directories from './Directories.vue'
 import People from './People.vue'
@@ -109,6 +110,27 @@ const menu = ref<HTMLDetailsElement>()
 const library = ref<InstanceType<typeof LibraryView>>()
 const initial = (name: string) => name.slice(-2)
 let timer: number
+let stream: AbortController | undefined
+function startAccessStream() {
+  const token = sessionStorage.getItem('hnSession')
+  if (stream || !token) return
+  const { signal } = (stream = new AbortController())
+  void watchAccess(token, signal, async (revision) => {
+    while (busy.value && !signal.aborted) await new Promise((resolve) => setTimeout(resolve, 50))
+    if (signal.aborted || (revision && revision === data.value?.version)) return
+    await run(async () => {
+      const previous = inAdmin.value
+      await refresh()
+      if (previous && !inAdmin.value) {
+        message.value = '管理权限已变更，已返回首页'
+        clearTimeout(timer)
+        timer = window.setTimeout(() => (message.value = ''), 4000)
+      }
+    })
+    if (error.value) throw new Error(error.value)
+  })
+}
+onUnmounted(() => stream?.abort())
 async function refresh() {
   if (!sessionStorage.getItem('hnSession')) {
     try {
@@ -121,6 +143,7 @@ async function refresh() {
     }
   }
   data.value = await api<Snapshot>('workspace')
+  startAccessStream()
   if (!items.value.some((i) => i.name === page.value)) page.value = '首页'
   logs.value = page.value === '操作记录' ? await api<RecordEntry[]>('audit') : []
 }
@@ -141,6 +164,8 @@ async function run(task: () => Promise<void>) {
   }
 }
 function clear() {
+  stream?.abort()
+  stream = undefined
   sessionStorage.removeItem('hnSession')
   data.value = undefined
   logs.value = []

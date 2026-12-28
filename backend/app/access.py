@@ -176,6 +176,10 @@ class Scope:
                 "changes": json.dumps({"before": before, "after": after}, default=str),
             },
         )
+        if kind in ("account", "directory"):
+            self.conn.execute(
+                text("SELECT pg_notify('hn_access', :tenant)"), {"tenant": str(self.tid)}
+            )
         return self.conn.scalar(
             text("UPDATE access_revision SET version=version+1 RETURNING version")
         )

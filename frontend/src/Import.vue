@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, watch } from 'vue'
 import { FolderUp } from '@lucide/vue'
 import { api, path, type Snapshot } from './api'
 import { upload, type Type } from './library'
 const props = defineProps<{ data: Snapshot; types: Type[] }>()
+const emit = defineEmits(['reload'])
 type Line = { row: number; path: string; error: string; result: string }
 type Batch = { id: string; total: number; created_at: string; items: Line[] }
 const names: Record<string, string> = {
@@ -26,6 +27,12 @@ const busy = ref(false),
   message = ref(''),
   done = ref(0)
 const targets = computed(() => props.data.nodes.filter((n) => n.files && n.active && n.kind !== 'industry'))
+watch(targets, (allowed) => {
+  if (dest.value && !allowed.some((n) => n.id === dest.value)) {
+    dest.value = ''
+    message.value = '导入目标已不可用，请重新选择有维护权限的目录。'
+  }
+})
 const batch = computed(() => batches.value.find((b) => b.id === bid.value))
 const count = (key: string) => batch.value?.items.filter((i) => i.result === key).length || 0
 const overrides = ref<Record<string, string>>({})
@@ -37,7 +44,14 @@ async function refresh() {
 onMounted(() => refresh().catch((e) => (message.value = e.message)))
 function select(e: Event) {
   overrides.value = {}
-  files.value = Array.from((e.target as HTMLInputElement).files || [])
+  const input = e.target as HTMLInputElement
+  files.value = Array.from(input.files || [])
+  if (new Set(files.value.map(relative)).size !== files.value.length) {
+    files.value = []
+    input.value = ''
+    message.value = '源文件路径重复，请选择文件夹保留相对路径或分批导入'
+    return
+  }
   done.value = 0
   message.value = ''
 }
@@ -66,6 +80,7 @@ async function process(mode: string) {
     const todo = batch.value!.items.filter((i) => i.result === (mode === 'new' ? 'pending' : mode))
     const index = new Map(files.value.map((f) => [relative(f), f]))
     for (const row of todo) {
+      if (!dest.value) break
       const file = index.get(row.path)
       if (!file) {
         message.value = '请重新选择同一批原文件，未匹配的行保留原状态。'
@@ -92,6 +107,7 @@ async function process(mode: string) {
   } catch (e) {
     message.value = (e as Error).message
   } finally {
+    if (nested.value && done.value) emit('reload')
     busy.value = false
   }
 }
@@ -176,7 +192,7 @@ async function process(mode: string) {
       <button
         v-for="m in ['pending', 'failed', 'incomplete'].filter((k) => count(k))"
         :key="m"
-        :disabled="busy"
+        :disabled="busy || !dest"
         @click="process(m)"
       >
         {{ m === 'incomplete' ? '仅补录缺失信息' : m === 'failed' ? '重试失败项' : '继续导入' }}（{{

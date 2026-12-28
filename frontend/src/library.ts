@@ -1,3 +1,5 @@
+import { ApiError } from './api'
+
 export type Item = {
   id: string
   title: string
@@ -91,7 +93,8 @@ export async function binary(route: string, body?: FormData | object, method?: s
   })
   if (!res.ok) {
     const info = await res.json().catch(() => ({}))
-    throw new Error(
+    throw new ApiError(
+      res.status,
       typeof info.detail === 'string' ? info.detail : '请求失败，请检查权限、格式或文件大小',
     )
   }
